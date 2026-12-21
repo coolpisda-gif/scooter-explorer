@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#2f9e44">
-<meta name="app-version" content="2026-12-21-v1">
+<meta name="app-version" content="2026-12-21-v2-guide-controls">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -48,11 +48,20 @@
       <button type="button" id="bgmBtn" class="round-btn small-btn bgm-on" aria-pressed="true" aria-label="배경음악 켜기 끄기" title="배경음악 켜기/끄기">
         <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9 17.5a2.3 2.3 0 1 1-1.6-2.2V6.3l9-1.8v9.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.4" cy="17.5" r="2.3" fill="currentColor"/><circle cx="16.4" cy="14.2" r="2.3" fill="currentColor"/><path class="slash" d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       </button>
+      <button type="button" id="fieldGuideBtn" class="pill-btn book-btn" aria-label="탐험 도감 열기" title="탐험 도감">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-.7 5.3-.5 7.6.8v13c-2.3-1.3-5-1.5-7.6-.8z" fill="currentColor"/><path d="M20 5.2c-2.6-.7-5.3-.5-7.6.8v13c2.3-1.3 5-1.5 7.6-.8z" fill="currentColor" opacity=".82"/><path d="M11.6 6v13" stroke="#8a4b12" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>도감</span>
+      </button>
       <button type="button" id="helpBtn" class="round-btn help-btn" aria-label="도움말" title="놀이 방법">
         <span aria-hidden="true">?</span>
       </button>
       <button type="button" id="homeBtn" class="round-btn home-btn" aria-label="홈으로" title="홈">
         <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3.5 11.5 12 4.2l8.5 7.3" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.4V19.5h12v-9.1" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 19.5v-5h4v5" fill="currentColor"/></svg>
+      </button>
+      <button type="button" id="updateBtn" class="pill-btn update-btn" aria-label="앱 업데이트 확인 (현재 v2)" title="앱 업데이트 확인 (현재 v2)">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 8.5A8 8 0 1 0 20 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19.5 3.8v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="updateLabel">업데이트</span>
+        <span id="appVersion" class="app-ver" aria-label="현재 앱 버전">v2</span>
       </button>
     </div>
   </header>
@@ -81,7 +90,7 @@
       </div>
     </section>
 
-    <!-- 오른쪽: 미션 · 명령 · 출발 · 방향판 -->
+    <!-- 오른쪽: 미션 · 명령 · 안내/속도 · 출발 · 방향판 -->
     <aside id="rightPanel">
       <div id="missionCard">
         <div class="mission-top">
@@ -91,17 +100,46 @@
           </div>
         </div>
         <div class="mission-body">
-          <div class="friend-avatar"><img id="friendImg" alt="동물 친구" draggable="false"></div>
+          <button type="button" id="friendHintBtn" class="friend-avatar" aria-label="동물 친구에게 힌트 듣기" title="동물 친구 힌트">
+            <img id="friendImg" alt="동물 친구" draggable="false">
+            <span class="hint-badge" aria-hidden="true">힌트</span>
+          </button>
           <div class="mission-bubble">
             <span class="mission-tag">미션</span>
             <p id="missionText"></p>
           </div>
+        </div>
+        <div id="hintLine" class="hint-line" role="status" aria-live="polite">
+          <span class="hint-tag">힌트</span><span id="hintText">동물 친구를 눌러 힌트를 들어요!</span>
         </div>
       </div>
 
       <div id="queuePanel">
         <div class="queue-title" id="queueTitle">내가 만든 명령 <span>(순서대로 이동해요)</span></div>
         <div id="queueSlots"></div>
+      </div>
+
+      <div id="toolPanel">
+        <div class="tool-row" id="guideRow">
+          <button type="button" id="guideToggle" class="tool-toggle" aria-pressed="true" aria-label="점선 유도선 켜기 끄기" title="점선 유도선 켜기/끄기">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c2-6 5-9 8-9s5 2 8-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 4.6"/><circle cx="4" cy="18" r="2.3" fill="currentColor"/><circle cx="20" cy="5" r="2.3" fill="currentColor"/></svg>
+            <span class="tool-name">점선 안내</span>
+            <b id="guideOnText" class="tool-on">ON</b>
+          </button>
+          <div id="guideLevels" class="seg-group" role="group" aria-label="유도선 도움 수준">
+            <button type="button" class="seg-btn" data-guide-level="full" aria-label="전체 경로 안내" title="전체 경로 안내">전체</button>
+            <button type="button" class="seg-btn" data-guide-level="next3" aria-label="다음 두세 칸 안내" title="다음 두세 칸 안내">2~3칸</button>
+            <button type="button" class="seg-btn" data-guide-level="next1" aria-label="다음 이동 방향만 안내" title="다음 이동 방향만 안내">한 칸</button>
+          </div>
+        </div>
+        <div class="tool-row" id="speedRow">
+          <span class="tool-label">속도</span>
+          <div id="speedBtns" class="seg-group" role="group" aria-label="실행 속도">
+            <button type="button" class="seg-btn speed-btn" data-speed="slow" aria-label="느리게">느리게</button>
+            <button type="button" class="seg-btn speed-btn" data-speed="normal" aria-label="보통">보통</button>
+            <button type="button" class="seg-btn speed-btn" data-speed="fast" aria-label="빠르게">빠르게</button>
+          </div>
+        </div>
       </div>
 
       <div id="actionRow">
@@ -117,6 +155,17 @@
           <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.6v14.8L19.5 12z" fill="currentColor"/></svg>
           <span>출발!</span>
         </button>
+        <div id="playbackRow" role="group" aria-label="실행 제어" hidden>
+          <button type="button" id="pauseBtn" class="act-btn pb-btn pause-btn" data-mode="pause" aria-label="일시정지">
+            <svg class="ic pb-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor"/></svg>
+            <svg class="ic pb-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8L19.5 12z" fill="currentColor"/></svg>
+            <span id="pauseLabel">일시정지</span>
+          </button>
+          <button type="button" id="restartBtn" class="act-btn pb-btn restart-btn" aria-label="다시 시작">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><path d="M19.4 4.6v4.9h-4.9" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>다시 시작</span>
+          </button>
+        </div>
       </div>
 
       <div id="dpadArea">
@@ -146,10 +195,11 @@
       <h2 class="modal-title">놀이 방법</h2>
       <div class="help-list">
         <div class="help-row"><span class="help-num">1</span><p><b>방향 화살표</b>를 눌러 명령을 순서대로 만들어요.<br><i>↑ 앞으로 · ← 왼쪽 · ↓ 뒤로 · → 오른쪽</i></p></div>
-        <div class="help-row"><span class="help-num">2</span><p>노란 화살표가 <b>내가 갈 길</b>을 미리 보여 줘요.</p></div>
-        <div class="help-row"><span class="help-num">3</span><p>초록색 <b>출발!</b> 버튼을 누르면 명령대로 킥보드가 움직여요.</p></div>
-        <div class="help-row"><span class="help-num">4</span><p><b>반짝이는 별</b>과 <b>보물상자</b>를 모으고 <b>빨간 깃발</b>에 도착하면 성공!</p></div>
-        <div class="help-row"><span class="help-num">5</span><p>길이 막히면 <b>앗!</b> 하고 알려 줘요. 명령을 고쳐서 다시 출발해요.</p></div>
+        <div class="help-row"><span class="help-num">2</span><p>명령을 넣으면 <b>초록색 점선</b>으로 갈 길을 미리 보여 줘요. <i>빨간 표시는 장애물, 노란 경고는 지도 밖!</i></p></div>
+        <div class="help-row"><span class="help-num">3</span><p><b>점선 안내</b>는 1~10단계는 켜져 있고, 버튼으로 켜고 끌 수 있어요. 도움 수준(전체·2~3칸·한 칸)도 고를 수 있어요.</p></div>
+        <div class="help-row"><span class="help-num">4</span><p>초록색 <b>출발!</b> 버튼을 누르면 명령대로 움직여요. <b>일시정지 · 이어서 실행 · 다시 시작</b>도 할 수 있어요.</p></div>
+        <div class="help-row"><span class="help-num">5</span><p><b>반짝이는 별</b>과 <b>보물상자</b>를 모으고 <b>빨간 깃발</b>에 도착하면 성공! 별을 모두 모으면 <b>완벽한 탐험</b>이에요.</p></div>
+        <div class="help-row"><span class="help-num">6</span><p>길이 막히면 <b>앗!</b> 하고 알려 줘요. 동물 친구를 눌러 <b>힌트</b>를 들어 보세요.</p></div>
       </div>
       <div class="help-art">
         <img id="helpArrowImg" alt="" draggable="false">
@@ -189,12 +239,48 @@
     </div>
   </div>
 
+  <!-- ===================== 탐험 도감 ===================== -->
+  <div id="fieldGuideOverlay" class="overlay" hidden>
+    <div class="modal field-guide-modal" role="dialog" aria-modal="true" aria-label="탐험 도감">
+      <div class="fg-head">
+        <h2 class="modal-title">탐험 도감</h2>
+        <div id="fgSummary" class="fg-summary"></div>
+      </div>
+      <div class="fg-body">
+        <div class="fg-col fg-col-left">
+          <section class="fg-section">
+            <h3 class="fg-title">만난 동물 친구</h3>
+            <div id="fgFriends" class="fg-friends"></div>
+          </section>
+          <section class="fg-section">
+            <h3 class="fg-title">발견한 보물</h3>
+            <div id="fgTreasures" class="fg-treasures"></div>
+          </section>
+          <section class="fg-section">
+            <h3 class="fg-title">월드 진행 상황</h3>
+            <div id="fgWorlds" class="fg-worlds"></div>
+          </section>
+        </div>
+        <div class="fg-col fg-col-right">
+          <section class="fg-section">
+            <h3 class="fg-title">모은 별 · 완료한 단계</h3>
+            <div id="fgStages" class="fg-stages"></div>
+          </section>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="fieldGuideCloseBtn" class="big-green-btn">돌아가기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================== 성공 ===================== -->
   <div id="successOverlay" class="overlay" hidden>
     <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
     <div class="modal success-modal" role="dialog" aria-modal="true" aria-label="성공">
       <div class="success-burst" aria-hidden="true"></div>
       <h2 id="successTitle" class="success-title">성공!</h2>
+      <div id="successKind" class="success-kind" data-kind="basic">기본 성공 · 깃발 도착</div>
       <div class="success-stars" id="successStars">
         <img class="big-rate-star" alt="" draggable="false"><img class="big-rate-star" alt="" draggable="false"><img class="big-rate-star" alt="" draggable="false">
       </div>
@@ -221,6 +307,7 @@
       </div>
       <h2 id="failTitle" class="fail-title">앗! 길이 막혔네.</h2>
       <p id="failText" class="fail-sub">다시 해볼까?</p>
+      <p id="failHint" class="fail-hint"></p>
       <div class="modal-actions">
         <button type="button" id="failRetryBtn" class="big-green-btn">다시 해볼까? ▶</button>
       </div>
@@ -228,6 +315,7 @@
   </div>
 
   <div id="toast" role="status" aria-live="polite" hidden></div>
+  <div id="pwaToast" class="pwa-toast" role="status" aria-live="polite" hidden></div>
 </div>
 
 <script src="assets-bg.js"></script>
