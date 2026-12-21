@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#2f9e44">
+<meta name="app-version" content="2026-12-21-v1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="꼬마 킥보드 탐험대">
+<title>꼬마 킥보드 탐험대 — 보물섬 대모험</title>
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== 상단 바 ===================== -->
+  <header id="topbar">
+    <div id="logoBlock" aria-label="꼬마 킥보드 탐험대 — 보물섬 대모험">
+      <div class="logo-face"><img id="logoFace" alt="" draggable="false"></div>
+      <div class="logo-text">
+        <span class="logo-small">꼬마 킥보드 탐험대</span>
+        <span class="logo-big">보물섬 대모험</span>
+      </div>
+    </div>
+
+    <div id="worldPill" aria-label="현재 월드">
+      <img class="pill-tree" id="pillTreeL" alt="" draggable="false">
+      <span id="worldName">숲속 마을</span>
+      <img class="pill-tree" id="pillTreeR" alt="" draggable="false">
+    </div>
+
+    <div id="topRight">
+      <div class="counter" id="starCounter" aria-label="모은 별">
+        <img id="counterStarIcon" alt="" draggable="false">
+        <span id="starCounterText">× 0/1</span>
+      </div>
+      <div class="counter" id="chestCounter" aria-label="모은 보물상자">
+        <img id="counterChestIcon" alt="" draggable="false">
+        <span id="chestCounterText">× 0/0</span>
+      </div>
+      <button type="button" id="voiceBtn" class="round-btn small-btn voice-on" aria-pressed="true" aria-label="음성 켜기 끄기" title="음성 켜기/끄기">
+        <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 9.5h3.6L12 5.6v12.8l-4.4-3.9H4z" fill="currentColor"/><path class="wave" d="M15.3 8.7c1.5 1.7 1.5 5 0 6.6M17.9 6.2c3 3 3 8.6 0 11.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path class="slash" d="M15.5 9l5 6M20.5 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" id="bgmBtn" class="round-btn small-btn bgm-on" aria-pressed="true" aria-label="배경음악 켜기 끄기" title="배경음악 켜기/끄기">
+        <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9 17.5a2.3 2.3 0 1 1-1.6-2.2V6.3l9-1.8v9.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.4" cy="17.5" r="2.3" fill="currentColor"/><circle cx="16.4" cy="14.2" r="2.3" fill="currentColor"/><path class="slash" d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" id="helpBtn" class="round-btn help-btn" aria-label="도움말" title="놀이 방법">
+        <span aria-hidden="true">?</span>
+      </button>
+      <button type="button" id="homeBtn" class="round-btn home-btn" aria-label="홈으로" title="홈">
+        <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3.5 11.5 12 4.2l8.5 7.3" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.4V19.5h12v-9.1" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 19.5v-5h4v5" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== 본문 3단 ===================== -->
+  <main id="mainRow">
+
+    <!-- 왼쪽: 월드 · 스테이지 목록 -->
+    <aside id="stageSidebar" aria-label="스테이지 목록">
+      <div class="side-head">
+        <span class="side-world-no">월드 1</span>
+        <span class="side-world-name" id="sideWorldName">숲속 마을</span>
+      </div>
+      <div class="side-thumb"><img id="sideThumbImg" alt="" draggable="false"></div>
+      <div id="stageList" role="list"></div>
+    </aside>
+
+    <!-- 가운데: 게임 보드 -->
+    <section id="boardArea" aria-label="게임 지도">
+      <div id="boardFrame">
+        <div id="board"></div>
+      </div>
+      <div id="captionBar" role="status" aria-live="polite">
+        <span class="cap-dot" aria-hidden="true"></span>
+        <span id="captionText">화살표를 눌러 명령을 만들고, 출발을 눌러요!</span>
+      </div>
+    </section>
+
+    <!-- 오른쪽: 미션 · 명령 · 출발 · 방향판 -->
+    <aside id="rightPanel">
+      <div id="missionCard">
+        <div class="mission-top">
+          <div id="stagePill">스테이지 1</div>
+          <div id="ratingStars" aria-label="별 평가">
+            <img class="rate-star" alt="" draggable="false"><img class="rate-star" alt="" draggable="false"><img class="rate-star" alt="" draggable="false">
+          </div>
+        </div>
+        <div class="mission-body">
+          <div class="friend-avatar"><img id="friendImg" alt="동물 친구" draggable="false"></div>
+          <div class="mission-bubble">
+            <span class="mission-tag">미션</span>
+            <p id="missionText"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="queuePanel">
+        <div class="queue-title" id="queueTitle">내가 만든 명령 <span>(순서대로 이동해요)</span></div>
+        <div id="queueSlots"></div>
+      </div>
+
+      <div id="actionRow">
+        <button type="button" id="undoBtn" class="act-btn undo-btn">
+          <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9 7 4.5 11.5 9 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 11.5h8.6a5.4 5.4 0 0 1 0 10.8H10" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" transform="translate(0 -3.2)"/></svg>
+          <span>하나 취소</span>
+        </button>
+        <button type="button" id="clearBtn" class="act-btn clear-btn">
+          <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 7h14M9.5 7V4.8h5V7M7 7l.9 12h8.2L17 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.3 10.5v5M13.7 10.5v5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+          <span>전체 삭제</span>
+        </button>
+        <button type="button" id="goBtn" class="act-btn go-btn">
+          <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.6v14.8L19.5 12z" fill="currentColor"/></svg>
+          <span>출발!</span>
+        </button>
+      </div>
+
+      <div id="dpadArea">
+        <img id="foxSide" class="side-animal" alt="" draggable="false">
+        <img id="bearSide" class="side-animal" alt="" draggable="false">
+        <div id="dpad" role="group" aria-label="방향 버튼">
+          <button type="button" id="btnUp" class="dpad-btn up" data-dir="up" aria-label="앞으로 (위쪽)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2 4.8 12.4h4.4v6.9h5.6v-6.9h4.4z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="btnLeft" class="dpad-btn left" data-dir="left" aria-label="왼쪽">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 12 12.4 4.8v4.4h6.9v5.6h-6.9v4.4z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="btnDown" class="dpad-btn down" data-dir="down" aria-label="뒤로 (아래쪽)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.8 4.8 11.6h4.4V4.7h5.6v6.9h4.4z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="btnRight" class="dpad-btn right" data-dir="right" aria-label="오른쪽">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 12 11.6 19.2v-4.4H4.7V9.2h6.9V4.8z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===================== 도움말 ===================== -->
+  <div id="helpOverlay" class="overlay" hidden>
+    <div class="modal help-modal" role="dialog" aria-modal="true" aria-label="놀이 방법">
+      <h2 class="modal-title">놀이 방법</h2>
+      <div class="help-list">
+        <div class="help-row"><span class="help-num">1</span><p><b>방향 화살표</b>를 눌러 명령을 순서대로 만들어요.<br><i>↑ 앞으로 · ← 왼쪽 · ↓ 뒤로 · → 오른쪽</i></p></div>
+        <div class="help-row"><span class="help-num">2</span><p>노란 화살표가 <b>내가 갈 길</b>을 미리 보여 줘요.</p></div>
+        <div class="help-row"><span class="help-num">3</span><p>초록색 <b>출발!</b> 버튼을 누르면 명령대로 킥보드가 움직여요.</p></div>
+        <div class="help-row"><span class="help-num">4</span><p><b>반짝이는 별</b>과 <b>보물상자</b>를 모으고 <b>빨간 깃발</b>에 도착하면 성공!</p></div>
+        <div class="help-row"><span class="help-num">5</span><p>길이 막히면 <b>앗!</b> 하고 알려 줘요. 명령을 고쳐서 다시 출발해요.</p></div>
+      </div>
+      <div class="help-art">
+        <img id="helpArrowImg" alt="" draggable="false">
+        <img id="helpStarImg" alt="" draggable="false">
+        <img id="helpChestImg" alt="" draggable="false">
+        <img id="helpFlagImg" alt="" draggable="false">
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="helpVoiceBtn" class="soft-btn">🔊 설명 다시 듣기</button>
+        <button type="button" id="helpCloseBtn" class="big-green-btn">알았어요!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 홈(월드 선택 · 설정) ===================== -->
+  <div id="homeOverlay" class="overlay" hidden>
+    <div class="modal home-modal" role="dialog" aria-modal="true" aria-label="홈">
+      <div class="home-head">
+        <div class="logo-face big"><img id="homeFace" alt="" draggable="false"></div>
+        <div>
+          <div class="home-small">꼬마 킥보드 탐험대</div>
+          <div class="home-big">보물섬 대모험</div>
+        </div>
+      </div>
+      <div id="homeProgress">
+        <div class="home-prog-text" id="homeProgressText">스테이지 1 / 20 · 모은 별 0개</div>
+        <div class="home-prog-bar"><div id="homeProgressFill"></div></div>
+      </div>
+      <div id="worldCards"></div>
+      <div class="home-audio">
+        <button type="button" id="homeVoiceBtn" class="soft-btn">음성 켜짐</button>
+        <button type="button" id="homeBgmBtn" class="soft-btn">배경음악 켜짐</button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="homeContinueBtn" class="big-green-btn">계속 모험하기 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 성공 ===================== -->
+  <div id="successOverlay" class="overlay" hidden>
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+    <div class="modal success-modal" role="dialog" aria-modal="true" aria-label="성공">
+      <div class="success-burst" aria-hidden="true"></div>
+      <h2 id="successTitle" class="success-title">성공!</h2>
+      <div class="success-stars" id="successStars">
+        <img class="big-rate-star" alt="" draggable="false"><img class="big-rate-star" alt="" draggable="false"><img class="big-rate-star" alt="" draggable="false">
+      </div>
+      <p id="successSub" class="success-sub"></p>
+      <div class="success-stage">
+        <img id="successHero" alt="" draggable="false">
+        <img id="successFriend" alt="" draggable="false">
+        <img id="successFriend2" alt="" draggable="false">
+      </div>
+      <div id="successCounts" class="success-counts"></div>
+      <div class="modal-actions">
+        <button type="button" id="replayBtn" class="soft-btn">다시 놀기</button>
+        <button type="button" id="nextStageBtn" class="big-green-btn">다음 단계 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 실패(앗!) ===================== -->
+  <div id="failOverlay" class="overlay soft" hidden>
+    <div class="modal fail-modal" role="dialog" aria-modal="true" aria-label="다시 해 볼까요">
+      <div class="fail-emoji">
+        <img id="failHero" alt="" draggable="false">
+        <img id="failFriend" alt="" draggable="false">
+      </div>
+      <h2 id="failTitle" class="fail-title">앗! 길이 막혔네.</h2>
+      <p id="failText" class="fail-sub">다시 해볼까?</p>
+      <div class="modal-actions">
+        <button type="button" id="failRetryBtn" class="big-green-btn">다시 해볼까? ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<script src="assets-bg.js"></script>
+<script src="assets-char.js"></script>
+<script src="assets-obj.js"></script>
+<script src="audio/clips.js"></script>
+<script src="audio/bank-01.js"></script>
+<script src="audio/bank-02.js"></script>
+<script src="audio/bgm.js"></script>
+<script src="stages.js"></script>
+<script src="app.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>

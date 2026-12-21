@@ -1,0 +1,17 @@
+{
+  "name": "꼬마 킥보드 탐험대 — 보물섬 대모험",
+  "short_name": "킥보드 탐험대",
+  "description": "방향 명령을 순서대로 만들어 킥보드 소년과 함께 숲속 마을을 탐험하는 만 4세 유아 코딩 어드벤처 게임",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#7cc44a",
+  "theme_color": "#2f9e44",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
